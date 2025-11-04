@@ -1,0 +1,27 @@
+#Fichiers de log de l'OS (macOS, Windows, Linux)
+# .DS_Store
+# Thumbs.db
+
+# 1. BACKEND LARAVEL (Dossier: backend/)
+/backend/vendor
+/backend/node_modules
+/backend/.env
+/backend/.env.testing
+/backend/storage/.key
+/backend/public/hot
+/backend/public/storage
+/backend/bootstrap/cache/.php
+
+# Pour les IDE (PhpStorm/VSCode si utilisé)
+/backend/.idea
+/backend/.vscode
+
+# 2. FRONTEND REACT/VITE (Dossier: frontend/)
+/frontend/node_modules
+/frontend/dist
+/frontend/.env
+/frontend/.env.*local
+
+# Fichiers de dépendances de lock
+/frontend/package-lock.json
+/frontend/yarn.lock
