@@ -1,29 +1,19 @@
-import api from "../axios/axios";
+import axiosInstance from "../axios/axios";
+import { csrfCookie } from "../axios/csrfCookie";
 
 export const authService = {
-                    async csrfCookie() {
-                        return api.get('/sanctum/csrf-cookie');
-                    },
-                    
-    //                 async login(email, password) {
-    //                     // La méthode login de Breeze attend email et password
-    //                     const response = await axiosInstance.post('/login', { email, password });
-    //                     return response.data;
-    //                 },
-    //                 
-    //                 async register(name, email, password) {
-    //                     // La méthode register de Breeze attend name, email et password
-    //                     const response = await axiosInstance.post('/register', { name, email, password, password_confirmation: password });
-    //                     return response.data;
-    //                 },
-    //                 
-    //                 async logout() {
-    //                     const response = await axiosInstance.post('/logout');
-    //                     return response.data;
-    //                 },
+  // async csrfCookie() {
+  //   // Obtenir le cookie CSRF une seule fois avant toute auth
+  //   return await axiosInstance().get("/sanctum/csrf-cookie");
+  // },
 
-    //                 async getUser() {
-    //                     const response = await axiosInstance.get('/user');
-    //                     return response.data;
-    //                 }
-                };
+  async register(data: any) {
+    await csrfCookie();
+    return await axiosInstance().post("/api/register", data);
+  },
+
+  async login(data: any) {
+    await csrfCookie();
+    return await axiosInstance().post("/api/login", data);
+  },
+};

@@ -1,12 +1,18 @@
-import axios from "axios";
+import axios, { AxiosInstance } from "axios";
+import { tokenStorage } from "../auth/authToken";
 
-const api = axios.create({
-  baseURL: "http://localhost:8000/api",
-  withCredentials: true,
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-  },
-});
+const axiosInstance = (): AxiosInstance => {
+  const token = tokenStorage.get();
 
-export default api;
+  return axios.create({
+    baseURL: "http://127.0.0.1:8000",
+    withCredentials: true, // indispensable pour les cookies Sanctum
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+};
+
+export default axiosInstance;
